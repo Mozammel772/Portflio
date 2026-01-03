@@ -1,6 +1,10 @@
+// src/components/modules/home/Skills.tsx
 import { Code2, Database, Wrench } from "lucide-react";
+import React from "react";
 
-const skills = {
+type SkillGroup = "Frontend" | "Backend" | "Tools";
+
+const skills: Record<SkillGroup, string[]> = {
   Frontend: [
     "JavaScript",
     "React.js",
@@ -36,7 +40,8 @@ const skills = {
   ],
 };
 
-const icons = {
+// এখানে JSX.Element এর পরিবর্তে React.ReactNode ব্যবহার করা হলো
+const icons: Record<SkillGroup, React.ReactNode> = {
   Frontend: <Code2 className="w-6 h-6 text-cyan-400" />,
   Backend: <Database className="w-6 h-6 text-cyan-400" />,
   Tools: <Wrench className="w-6 h-6 text-cyan-400" />,
@@ -59,7 +64,7 @@ export default function Skills() {
 
         {/* Cards */}
         <div className="grid md:grid-cols-3 gap-8">
-          {Object.keys(skills).map((group) => (
+          {(Object.keys(skills) as SkillGroup[]).map((group) => (
             <div
               key={group}
               className="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-md shadow-lg hover:shadow-cyan-500/10 transition"
